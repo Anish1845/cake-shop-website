@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakes & Bites – Crafted with Love & Flavor</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo"><span>Bakes & Bites</span></a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#order">Order</a></li>
+    </ul>
+    <button class="nav-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order
+      Now</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Artisan Cake Shop</div>
+      <h1>Baked with <em>Love</em>,<br>Crafted to <em>Delight</em></h1>
+      <p>Every cake tells a story. From delicate mousse cakes to towering celebration tiers — made fresh daily with the
+        finest ingredients.</p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#order" class="btn-outline">Custom Order</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cake-card-hero">
+        <div class="cake-emoji-big">🎂</div>
+        <div class="cake-badge">Today's Special</div>
+      </div>
+      <div class="floating-tag tag1">✨ Fresh Daily</div>
+      <div class="floating-tag tag2">🎁 Gift Ready</div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-item"><span class="strip-icon">🚚</span> Free Delivery Over ₹999</div>
+    <div class="strip-item"><span class="strip-icon">🌿</span> Natural Ingredients</div>
+    <div class="strip-item"><span class="strip-icon">⏰</span> Order by 5 PM for Next Day</div>
+    <div class="strip-item"><span class="strip-icon">🎨</span> Custom Designs</div>
+  </div>
+
+  <!-- MENU -->
+  <section class="menu-section" id="menu">
+    <div class="menu-header reveal">
+      <div>
+        <span class="section-label">Our Creations</span>
+        <h2 class="section-title">The <em>Cake Menu</em></h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="tab active" onclick="filterCakes('all',this)">All</button>
+        <button class="tab" onclick="filterCakes('classic',this)">Classic</button>
+        <button class="tab" onclick="filterCakes('designer',this)">Designer</button>
+        <button class="tab" onclick="filterCakes('custom',this)">Custom</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="cakeGrid">
+
+      <div class="cake-card reveal" data-cat="classic">
+        <div class="cake-img bg1">🎂 <span class="new-ribbon">Bestseller</span></div>
+        <div class="cake-info">
+          <div class="cake-name">Belgian Chocolate</div>
+          <div class="cake-desc">Rich dark Belgian chocolate layers with ganache frosting and cocoa dusting.</div>
+          <div class="cake-footer">
+            <span class="cake-price">₹ 649</span>
+            <button class="add-btn" onclick="addToCart('Belgian Chocolate')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card reveal" data-cat="classic">
+        <div class="cake-img bg2">🍓</div>
+        <div class="cake-info">
+          <div class="cake-name">Strawberry Dream</div>
+          <div class="cake-desc">Light vanilla sponge with fresh strawberry compote and whipped cream.</div>
+          <div class="cake-footer">
+            <span class="cake-price">₹ 549</span>
+            <button class="add-btn" onclick="addToCart('Strawberry Dream')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card reveal" data-cat="designer">
+        <div class="cake-img bg3">🫐 <span class="new-ribbon">New</span></div>
+        <div class="cake-info">
+          <div class="cake-name">Blueberry Bliss</div>
+          <div class="cake-desc">Creamy cheesecake base with seasonal blueberry topping and lemon zest.</div>
+          <div class="cake-footer">
+            <span class="cake-price">₹ 749</span>
+            <button class="add-btn" onclick="addToCart('Blueberry Bliss')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card reveal" data-cat="designer">
+        <div class="cake-img bg4">🍃</div>
+        <div class="cake-info">
+          <div class="cake-name">Matcha Elegance</div>
+          <div class="cake-desc">Japanese matcha sponge with white chocolate mousse and gold leaf finish.</div>
+          <div class="cake-footer">
+            <span class="cake-price">₹ 849</span>
+            <button class="add-btn" onclick="addToCart('Matcha Elegance')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card reveal" data-cat="classic">
+        <div class="cake-img bg5">🍋</div>
+        <div class="cake-info">
+          <div class="cake-name">Lemon Sunrise</div>
+          <div class="cake-desc">Zesty lemon curd layered between almond sponge with glazed finish.</div>
+          <div class="cake-footer">
+            <span class="cake-price">₹ 599</span>
+            <button class="add-btn" onclick="addToCart('Lemon Sunrise')">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card reveal" data-cat="custom">
+        <div class="cake-img bg6">🎀 <span class="new-ribbon">Custom</span></div>
+        <div class="cake-info">
+          <div class="cake-name">Celebration Tier</div>
+          <div class="cake-desc">Multi-tier custom cake for weddings, birthdays & special events. Fully personalised.
+          </div>
+          <div class="cake-footer">
+            <span class="cake-price">₹ 1,499+</span>
+            <button class="add-btn"
+              onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Enquire</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-section">
+      <div class="about-visual reveal">
+        <div class="about-box b1 tall">
+          <div class="icon">👩‍🍳</div>
+          <div class="num">12+</div>
+          <div class="lbl">Years of Baking</div>
+        </div>
+        <div class="about-box b2">
+          <div class="icon">🎂</div>
+          <div class="num">5K+</div>
+          <div class="lbl">Cakes Crafted</div>
+        </div>
+        <div class="about-box b3">
+          <div class="icon">⭐</div>
+          <div class="num">4.9</div>
+          <div class="lbl">Star Rating</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Born from a <em>Grandmother's Recipe</em></h2>
+        <p class="section-sub">La Douceur began in a small home kitchen in 2012, inspired by old family recipes and a
+          deep love for the art of baking. Every cake we make carries that same warmth — crafted by hand, baked fresh,
+          and delivered with care.</p>
+        <div class="about-tags">
+          <span class="about-tag">🌾 100% Natural</span>
+          <span class="about-tag">🥚 Farm Eggs</span>
+          <span class="about-tag">🧈 Real Butter</span>
+          <span class="about-tag">🚫 No Preservatives</span>
+          <span class="about-tag">🎨 Custom Designs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <span class="section-label" style="display:block;margin-bottom:0.5rem;">Happy Customers</span>
+    <h2 class="section-title">What People <em>Say</em></h2>
+    <div class="testi-grid" style="margin-top:3rem;">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The chocolate cake was absolutely divine. Ordered for my daughter's birthday and everyone
+          was speechless. Will order again!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">😊</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-loc">Bhopal</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Ordered a custom wedding cake — it looked like a dream and tasted even better. The team
+          was so professional and thoughtful."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">💍</div>
+          <div>
+            <div class="testi-name">Rohan & Meera</div>
+            <div class="testi-loc">Indore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Fresh, beautiful, and on time! The matcha cake was unlike anything I have had before.
+          This is our go-to bakery now."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">🎉</div>
+          <div>
+            <div class="testi-name">Anika Verma</div>
+            <div class="testi-loc">Bhopal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER FORM -->
+  <section class="order-section" id="order">
+    <div class="order-perks reveal">
+      <span class="section-label">Custom Orders</span>
+      <h2 class="section-title">Let's Create <em>Something Special</em></h2>
+      <p class="section-sub">Tell us your vision and we'll bring it to life — every detail, every flavour, exactly as
+        you dreamed.</p>
+      <div class="perk">
+        <div class="perk-icon">📅</div>
+        <div>
+          <div class="perk-title">48-Hour Advance Notice</div>
+          <div class="perk-desc">Place your order at least 2 days before to ensure perfection.</div>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🎨</div>
+        <div>
+          <div class="perk-title">Fully Custom Design</div>
+          <div class="perk-desc">Send us photos or ideas — we match your vision precisely.</div>
+        </div>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🚚</div>
+        <div>
+          <div class="perk-title">City-Wide Delivery</div>
+          <div class="perk-desc">We deliver across Bhopal with careful temperature packaging.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="order-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Priya Sharma" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cake Type</label>
+            <select>
+              <option>Belgian Chocolate</option>
+              <option>Strawberry Dream</option>
+              <option>Blueberry Bliss</option>
+              <option>Matcha Elegance</option>
+              <option>Lemon Sunrise</option>
+              <option>Custom / Wedding Cake</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Occasion</label>
+            <select>
+              <option>Birthday</option>
+              <option>Wedding</option>
+              <option>Anniversary</option>
+              <option>Baby Shower</option>
+              <option>Corporate Event</option>
+              <option>Just Because 🎉</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Date</label>
+          <input type="date" />
+        </div>
+        <div class="form-group">
+          <label>Special Instructions</label>
+          <textarea placeholder="Message on cake, design preferences, allergy info..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitOrder()">Place My Order 🎂</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>Bakes & Bites</span></div>
+    <p>© 2026 Bakes & Bites Cake Shop. Made with 🧡 in Nagda.</p>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">🛒 Added to cart!</div>
+
+</body>
+
+</html>
